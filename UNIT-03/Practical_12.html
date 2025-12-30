@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JavaScript Conditions and Loops</title>
+</head>
+<body>
+
+    <h2>JavaScript Conditional Statements and Loops</h2>
+
+    <div id="output"></div>
+
+    <script>
+        let output = document.getElementById("output");
+
+        /* ===== Conditional Statements ===== */
+        let number = 7;
+
+        if (number > 0) {
+            output.innerHTML += "Number is Positive<br>";
+        } else if (number < 0) {
+            output.innerHTML += "Number is Negative<br>";
+        } else {
+            output.innerHTML += "Number is Zero<br>";
+        }
+
+        /* ===== For Loop ===== */
+        output.innerHTML += "<br>For Loop Output:<br>";
+        for (let i = 1; i <= 5; i++) {
+            output.innerHTML += i + " ";
+        }
+
+        /* ===== While Loop ===== */
+        output.innerHTML += "<br><br>While Loop Output:<br>";
+        let j = 1;
+        while (j <= 5) {
+            output.innerHTML += j + " ";
+            j++;
+        }
+
+        /* ===== Do...While Loop ===== */
+        output.innerHTML += "<br><br>Do...While Loop Output:<br>";
+        let k = 1;
+        do {
+            output.innerHTML += k + " ";
+            k++;
+        } while (k <= 5);
+    </script>
+
+</body>
+</html>

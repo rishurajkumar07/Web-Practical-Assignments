@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Form Validation using JavaScript</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+        }
+
+        .form-box {
+            width: 320px;
+            margin: 80px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 6px;
+        }
+
+        input {
+            width: 95%;
+            padding: 8px;
+            margin: 8px 0;
+        }
+
+        button {
+            padding: 8px 15px;
+            cursor: pointer;
+        }
+
+        .hint {
+            font-size: 12px;
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="form-box">
+        <h2>Registration Form</h2>
+
+        <!-- onsubmit event -->
+        <form onsubmit="return validateForm()">
+
+            <!-- oninput event -->
+            <input type="text" id="name" placeholder="Enter Name" oninput="checkName()">
+            <div id="nameHint" class="hint"></div>
+
+            <input type="password" id="password" placeholder="Enter Password" oninput="checkPassword()">
+            <div id="passHint" class="hint"></div>
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+
+    <script>
+        // oninput validation for name
+        function checkName() {
+            let name = document.getElementById("name").value;
+            if (name.length < 3) {
+                document.getElementById("nameHint").innerHTML = "Name must be at least 3 characters";
+            } else {
+                document.getElementById("nameHint").innerHTML = "";
+            }
+        }
+
+        // oninput validation for password
+        function checkPassword() {
+            let pass = document.getElementById("password").value;
+            if (pass.length < 6) {
+                document.getElementById("passHint").innerHTML = "Password must be at least 6 characters";
+            } else {
+                document.getElementById("passHint").innerHTML = "";
+            }
+        }
+
+        // onsubmit validation
+        function validateForm() {
+            let name = document.getElementById("name").value;
+            let pass = document.getElementById("password").value;
+
+            if (name === "" || pass === "") {
+                alert("All fields are mandatory!");
+                return false;
+            }
+
+            if (name.length < 3 || pass.length < 6) {
+                alert("Please fix validation errors before submitting.");
+                return false;
+            }
+
+            alert("Form submitted successfully!");
+            return true;
+        }
+    </script>
+
+</body>
+</html>

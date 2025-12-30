@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Advanced CSS Styling</title>
+
+    <style>
+        /* Page Styling */
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+        }
+
+        /* Header with Background Image */
+        header {
+            background-image: url('https://images.unsplash.com/photo-1503264116251-35a269479413');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 60px;
+            border-bottom: 5px solid #333;
+        }
+
+        /* Main Content Box (Box Model Example) */
+        .content {
+            background-color: #ffffff;
+            width: 70%;
+            margin: 40px auto;   /* Margin */
+            padding: 30px;       /* Padding */
+            border: 3px solid #007BFF;
+            border-radius: 10px;
+            box-sizing: border-box;
+        }
+
+        /* Card Section */
+        .card {
+            background-color: #e9f5ff;
+            margin: 20px 0;
+            padding: 20px;
+            border-left: 6px solid #007BFF;
+        }
+
+        /* Footer Styling */
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Advanced CSS Styling</h1>
+        <p>Box Model • Background • Borders • Margins • Padding</p>
+    </header>
+
+    <div class="content">
+        <h2>CSS Box Model</h2>
+        <p>
+            The CSS Box Model consists of <b>content</b>, <b>padding</b>,
+            <b>border</b>, and <b>margin</b>. Proper spacing and layout are
+            achieved using these properties.
+        </p>
+
+        <div class="card">
+            <h3>Styled Card</h3>
+            <p>
+                This card uses margin, padding, and borders to create a
+                clean and structured layout.
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2025 Advanced CSS Demo</p>
+    </footer>
+
+</body>
+</html>

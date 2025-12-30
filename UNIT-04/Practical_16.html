@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Show Hide & Toggle Example</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        button {
+            padding: 8px 15px;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        /* Box styling */
+        .box {
+            width: 250px;
+            padding: 20px;
+            margin-top: 10px;
+            background-color: lightblue;
+            border: 1px solid #000;
+        }
+
+        /* Hidden class */
+        .hidden {
+            display: none;
+        }
+
+        /* Toggle style class */
+        .highlight {
+            background-color: green;
+            color: white;
+            font-size: 20px;
+            padding: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Show / Hide & Toggle CSS Class</h2>
+
+    <!-- Show & Hide Buttons -->
+    <button onclick="showBox()">Show Box</button>
+    <button onclick="hideBox()">Hide Box</button>
+    <button onclick="toggleBox()">Toggle Box</button>
+
+    <!-- Box -->
+    <div id="box" class="box">
+        Hello! I am a box.
+    </div>
+
+    <hr>
+
+    <!-- Toggle Class Example -->
+    <button onclick="toggleStyle()">Toggle Text Style</button>
+    <p id="text">This text will change style</p>
+
+    <script>
+        // Show element
+        function showBox() {
+            document.getElementById("box").style.display = "block";
+        }
+
+        // Hide element
+        function hideBox() {
+            document.getElementById("box").style.display = "none";
+        }
+
+        // Toggle show/hide
+        function toggleBox() {
+            document.getElementById("box").classList.toggle("hidden");
+        }
+
+        // Toggle CSS class
+        function toggleStyle() {
+            document.getElementById("text").classList.toggle("highlight");
+        }
+    </script>
+
+</body>
+</html>

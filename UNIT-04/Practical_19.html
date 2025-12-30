@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Canvas Drawing</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        canvas {
+            border: 2px solid black;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Canvas Drawing Example</h2>
+
+    <!-- Canvas -->
+    <canvas id="myCanvas" width="400" height="300"></canvas>
+
+    <script>
+        // Get canvas and context
+        const canvas = document.getElementById("myCanvas");
+        const ctx = canvas.getContext("2d");
+
+        // Draw rectangle
+        ctx.fillStyle = "lightblue";
+        ctx.fillRect(20, 20, 120, 80);
+
+        // Draw outlined rectangle
+        ctx.strokeStyle = "black";
+        ctx.strokeRect(20, 120, 120, 80);
+
+        // Draw circle
+        ctx.beginPath();
+        ctx.arc(250, 70, 40, 0, Math.PI * 2);
+        ctx.fillStyle = "green";
+        ctx.fill();
+        ctx.stroke();
+
+        // Draw line
+        ctx.beginPath();
+        ctx.moveTo(200, 160);
+        ctx.lineTo(350, 260);
+        ctx.strokeStyle = "red";
+        ctx.stroke();
+
+        // Draw text
+        ctx.font = "16px Arial";
+        ctx.fillStyle = "purple";
+        ctx.fillText("Canvas Drawing", 130, 280);
+    </script>
+
+</body>
+</html>

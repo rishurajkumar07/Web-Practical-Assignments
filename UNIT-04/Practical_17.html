@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Event Listeners Demo</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        button {
+            padding: 10px 15px;
+            margin: 5px;
+            cursor: pointer;
+        }
+
+        .box {
+            width: 250px;
+            height: 120px;
+            background-color: lightblue;
+            border: 2px solid black;
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .active {
+            background-color: green;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Event Listeners (Mouse & Keyboard)</h2>
+
+    <!-- Buttons -->
+    <button id="add">Add Click Event</button>
+    <button id="remove">Remove Click Event</button>
+
+    <!-- Box -->
+    <div id="box" class="box">
+        Hover / Click Me
+    </div>
+
+    <hr>
+
+    <!-- Keyboard input -->
+    <h3>Keyboard Event</h3>
+    <input type="text" id="input" placeholder="Type something">
+    <p id="output"></p>
+
+    <script>
+        const box = document.getElementById("box");
+        const addBtn = document.getElementById("add");
+        const removeBtn = document.getElementById("remove");
+        const input = document.getElementById("input");
+        const output = document.getElementById("output");
+
+        // Function for click event
+        function boxClicked() {
+            box.classList.toggle("active");
+            box.textContent = "Box Clicked!";
+        }
+
+        // Add event listener
+        addBtn.addEventListener("click", function () {
+            box.addEventListener("click", boxClicked);
+            alert("Click event added to box");
+        });
+
+        // Remove event listener
+        removeBtn.addEventListener("click", function () {
+            box.removeEventListener("click", boxClicked);
+            alert("Click event removed from box");
+        });
+
+        // Mouse over event
+        box.addEventListener("mouseover", function () {
+            box.textContent = "Mouse Over";
+        });
+
+        // Mouse out event
+        box.addEventListener("mouseout", function () {
+            box.textContent = "Hover / Click Me";
+        });
+
+        // Keyboard event (keydown)
+        input.addEventListener("keydown", function (event) {
+            output.textContent = "Key Pressed: " + event.key;
+        });
+
+        // Keyboard event (keyup)
+        input.addEventListener("keyup", function () {
+            box.style.backgroundColor = "lightblue";
+        });
+    </script>
+
+</body>
+</html>

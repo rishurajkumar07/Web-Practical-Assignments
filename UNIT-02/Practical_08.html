@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CSS Selectors Demo</title>
+
+    <style>
+        /* 1. Universal Selector */
+        * {
+            font-family: Arial, sans-serif;
+        }
+
+        /* 2. Element Selector */
+        p {
+            color: #333;
+        }
+
+        /* 3. Class Selector */
+        .highlight {
+            background-color: yellow;
+            padding: 5px;
+        }
+
+        /* 4. ID Selector */
+        #main-heading {
+            color: darkblue;
+            text-align: center;
+        }
+
+        /* 5. Descendant Selector */
+        div p {
+            color: green;
+            font-weight: bold;
+        }
+
+        /* 6. Group Selector */
+        h1, h2, h3 {
+            border-bottom: 2px solid gray;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1 id="main-heading">CSS Selectors Example</h1>
+
+    <p>This paragraph uses element selector.</p>
+
+    <p class="highlight">This paragraph uses class selector.</p>
+
+    <div>
+        <p>This paragraph uses descendant selector.</p>
+    </div>
+
+    <h2>Grouped Heading</h2>
+    <h3>Another Grouped Heading</h3>
+
+</body>
+</html>

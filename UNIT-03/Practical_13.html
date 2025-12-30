@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>JavaScript Functions and Scope</title>
+</head>
+<body>
+
+    <h2>JavaScript User-Defined Functions & Scope</h2>
+    <div id="output"></div>
+
+    <script>
+        var output = document.getElementById("output");
+
+        /* ===== User-Defined Function ===== */
+        function greet(name) {
+            return "Hello, " + name;
+        }
+
+        // Function Invocation
+        output.innerHTML += greet("Rishu") + "<br><br>";
+
+        /* ===== Scope Demonstration ===== */
+
+        // var → function scope
+        function varExample() {
+            var x = 10;
+            if (true) {
+                var x = 20; // same variable
+                output.innerHTML += "Inside block (var): " + x + "<br>";
+            }
+            output.innerHTML += "Inside function (var): " + x + "<br><br>";
+        }
+
+        // let → block scope
+        function letExample() {
+            let y = 10;
+            if (true) {
+                let y = 20; // different variable
+                output.innerHTML += "Inside block (let): " + y + "<br>";
+            }
+            output.innerHTML += "Inside function (let): " + y + "<br><br>";
+        }
+
+        // const → block scope + constant value
+        function constExample() {
+            const z = 50;
+            output.innerHTML += "Constant value (const): " + z + "<br><br>";
+        }
+
+        // Invoke functions
+        varExample();
+        letExample();
+        constExample();
+    </script>
+
+</body>
+</html>

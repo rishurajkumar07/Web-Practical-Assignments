@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DOM Manipulation Demo</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+
+        button {
+            padding: 8px 15px;
+            margin: 5px;
+        }
+
+        ul {
+            margin-top: 15px;
+        }
+
+        li {
+            padding: 5px;
+            background-color: lightblue;
+            margin-bottom: 5px;
+        }
+
+        .highlight {
+            background-color: orange;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>DOM Manipulation (Create, Append, Remove, Modify)</h2>
+
+    <!-- Buttons -->
+    <button onclick="addItem()">Add Item</button>
+    <button onclick="removeItem()">Remove Last Item</button>
+    <button onclick="modifyItem()">Modify First Item</button>
+
+    <!-- List -->
+    <ul id="list">
+        <li>Item 1</li>
+        <li>Item 2</li>
+    </ul>
+
+    <script>
+        const list = document.getElementById("list");
+        let count = 3;
+
+        // Create & append new element
+        function addItem() {
+            const li = document.createElement("li");   // create element
+            li.textContent = "Item " + count;           // add text
+            list.appendChild(li);                       // append
+            count++;
+        }
+
+        // Remove last child element
+        function removeItem() {
+            if (list.lastElementChild) {
+                list.removeChild(list.lastElementChild);
+            }
+        }
+
+        // Modify existing element
+        function modifyItem() {
+            if (list.firstElementChild) {
+                list.firstElementChild.textContent = "Modified Item";
+                list.firstElementChild.classList.toggle("highlight");
+            }
+        }
+    </script>
+
+</body>
+</html>
